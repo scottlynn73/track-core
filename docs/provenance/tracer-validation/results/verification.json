@@ -1,0 +1,614 @@
+{
+ "advection": {
+  "name": "Uniform-wind advection",
+  "kind": "deterministic",
+  "criterion": "position error < 50 m after 24 h (path ~860 km); no change of height",
+  "rows": [
+   {
+    "u": 10.0,
+    "v": 0.0,
+    "path_km": 864.0,
+    "max_error_m": 2.072716206395862e-09,
+    "height_change_m": 0.0
+   },
+   {
+    "u": 0.0,
+    "v": 10.0,
+    "path_km": 864.0,
+    "max_error_m": 2.1727405529683813e-09,
+    "height_change_m": 0.0
+   },
+   {
+    "u": 7.0,
+    "v": 7.0,
+    "path_km": 855.3163625232479,
+    "max_error_m": 2.482182733713825,
+    "height_change_m": 0.0
+   }
+  ],
+  "result": "largest error 2.48 m",
+  "verdict": "pass",
+  "seconds": 20.9
+ },
+ "mass": {
+  "name": "Mass conservation",
+  "kind": "deterministic",
+  "criterion": "relative budget error < 0.2 %",
+  "rows": [
+   {
+    "case": "passive gas",
+    "max_relative_error": 1.3322676295501878e-15
+   },
+   {
+    "case": "decay, half-life 6 h",
+    "max_relative_error": 3.985700658404312e-14
+   },
+   {
+    "case": "dry deposition 0.02 m/s",
+    "max_relative_error": 0.0
+   }
+  ],
+  "result": "passive gas: 1.3e-15, decay, half-life 6 h: 4.0e-14, dry deposition 0.02 m/s: 0.0e+00",
+  "verdict": "pass",
+  "seconds": 0.3
+ },
+ "taylor": {
+  "name": "Homogeneous horizontal diffusion (Taylor)",
+  "kind": "stochastic",
+  "particles": 40000,
+  "criterion": "sigma^2 within the 99 % sampling interval (+-1.8 %) + 1 % of Taylor's Ornstein-Uhlenbeck spread at 1-24 h, kurtosis 3 +- 0.15 (Gaussian), centre within 4 SE",
+  "rows": [
+   {
+    "hour": 1,
+    "var_ratio_x": 0.9938409140501929,
+    "var_ratio_y": 1.0061022077864,
+    "kurtosis_x": 2.9983112476229743,
+    "mean_offset_km": 0.07305026348656193,
+    "mean_offset_sd_km": 0.03410633977819013
+   },
+   {
+    "hour": 3,
+    "var_ratio_x": 0.9908179130410533,
+    "var_ratio_y": 1.0045943401436142,
+    "kurtosis_x": 3.018811238989582,
+    "mean_offset_km": 0.17031140396355557,
+    "mean_offset_sd_km": 0.09263849957575633
+   },
+   {
+    "hour": 6,
+    "var_ratio_x": 0.9979945849717432,
+    "var_ratio_y": 1.0031150705584873,
+    "kurtosis_x": 3.00667064247043,
+    "mean_offset_km": 0.3204439283481858,
+    "mean_offset_sd_km": 0.16274243910960567
+   },
+   {
+    "hour": 12,
+    "var_ratio_x": 1.0077588731981024,
+    "var_ratio_y": 0.9947198018686755,
+    "kurtosis_x": 2.982346844998678,
+    "mean_offset_km": 0.41916545123150173,
+    "mean_offset_sd_km": 0.26535121485306296
+   },
+   {
+    "hour": 24,
+    "var_ratio_x": 0.9998665570410006,
+    "var_ratio_y": 1.0005801239246788,
+    "kurtosis_x": 2.9972168601197606,
+    "mean_offset_km": 0.7873323129882571,
+    "mean_offset_sd_km": 0.40410868052070315
+   }
+  ],
+  "result": "1 h: x 0.994, y 1.006, 3 h: x 0.991, y 1.005, 6 h: x 0.998, y 1.003, 12 h: x 1.008, y 0.995, 24 h: x 1.000, y 1.001",
+  "verdict": "pass",
+  "seconds": 0.9
+ },
+ "reflection": {
+  "name": "Vertical diffusion with reflection at the ground",
+  "kind": "stochastic",
+  "particles": 40000,
+  "criterion": "Kolmogorov-Smirnov distance to the image solution below the 1 % critical value; no particle below ground",
+  "rows": [
+   {
+    "hour": 1,
+    "sd_m": 328.63353450309967,
+    "ks": 0.0034746293003905526,
+    "ks_crit_1pct": 0.00815,
+    "mean_m": 365.32988291339234,
+    "mean_expected_m": 364.4674272600731,
+    "below_ground": 0
+   },
+   {
+    "hour": 3,
+    "sd_m": 569.2099788303083,
+    "ks": 0.006533950904293984,
+    "ks_crit_1pct": 0.00815,
+    "mean_m": 517.9888004658562,
+    "mean_expected_m": 515.8215958792728,
+    "below_ground": 0
+   },
+   {
+    "hour": 6,
+    "sd_m": 804.9844718999243,
+    "ks": 0.003518642525366822,
+    "ks_crit_1pct": 0.00815,
+    "mean_m": 688.3969851218968,
+    "mean_expected_m": 686.3786271343968,
+    "below_ground": 0
+   },
+   {
+    "hour": 12,
+    "sd_m": 1138.4199576606165,
+    "ks": 0.0043155824103863205,
+    "ks_crit_1pct": 0.00815,
+    "mean_m": 942.1667330228073,
+    "mean_expected_m": 939.6856058568652,
+    "below_ground": 0
+   }
+  ],
+  "result": "1 h: KS 0.0035 (crit 0.0081), 3 h: KS 0.0065 (crit 0.0081), 6 h: KS 0.0035 (crit 0.0081), 12 h: KS 0.0043 (crit 0.0081)",
+  "verdict": "pass",
+  "seconds": 0.6
+ },
+ "well_mixed": {
+  "name": "Well-mixed condition, Kantha-Clayson boundary layers",
+  "kind": "stochastic",
+  "particles": 40000,
+  "pbl_top_mode": "entrain",
+  "zi_scale": 1.2,
+  "criterion": "uniform particles stay uniform: every tenth of the turbulent layer (to the top of the entrainment zone) within 10 % of its share, and under 1 % of the particles above it",
+  "rows": [
+   {
+    "layer": "neutral",
+    "zi_m": 1200.0,
+    "zi_diagnosed_m": 1000.0,
+    "hour": 1,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.16585,
+    "max_bin_deviation": 0.023249999999999993,
+    "chi2_p": 0.8236353452872837,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "neutral",
+    "zi_m": 1200.0,
+    "zi_diagnosed_m": 1000.0,
+    "hour": 3,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.16725,
+    "max_bin_deviation": 0.020499999999999963,
+    "chi2_p": 0.6544495610648164,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "neutral",
+    "zi_m": 1200.0,
+    "zi_diagnosed_m": 1000.0,
+    "hour": 6,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.1658,
+    "max_bin_deviation": 0.03025000000000011,
+    "chi2_p": 0.3348522861942467,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "convective",
+    "zi_m": 1800.0,
+    "zi_diagnosed_m": 1500.0,
+    "hour": 1,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.158225,
+    "max_bin_deviation": 0.06674999999999998,
+    "chi2_p": 4.516034979122177e-05,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "convective",
+    "zi_m": 1800.0,
+    "zi_diagnosed_m": 1500.0,
+    "hour": 3,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.156975,
+    "max_bin_deviation": 0.0695,
+    "chi2_p": 9.465411046080759e-07,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "convective",
+    "zi_m": 1800.0,
+    "zi_diagnosed_m": 1500.0,
+    "hour": 6,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.1589,
+    "max_bin_deviation": 0.06399999999999995,
+    "chi2_p": 3.147503641328414e-05,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "stable",
+    "zi_m": 360.0,
+    "zi_diagnosed_m": 300.0,
+    "hour": 1,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.166725,
+    "max_bin_deviation": 0.04025000000000001,
+    "chi2_p": 0.0847960230631978,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "stable",
+    "zi_m": 360.0,
+    "zi_diagnosed_m": 300.0,
+    "hour": 3,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.169,
+    "max_bin_deviation": 0.013499999999999956,
+    "chi2_p": 0.9829330940600601,
+    "above_zi_p95_m": 0.0
+   },
+   {
+    "layer": "stable",
+    "zi_m": 360.0,
+    "zi_diagnosed_m": 300.0,
+    "hour": 6,
+    "fraction_above_zi": 0.0,
+    "fraction_above_diagnosed_zi": 0.16665,
+    "max_bin_deviation": 0.028750000000000053,
+    "chi2_p": 0.4120629685073979,
+    "above_zi_p95_m": 0.0
+   }
+  ],
+  "result": "neutral 1 h: 0.0 % above zi, bins within 2 %; neutral 3 h: 0.0 % above zi, bins within 2 %; neutral 6 h: 0.0 % above zi, bins within 3 %; convective 1 h: 0.0 % above zi, bins within 7 %; convective 3 h: 0.0 % above zi, bins within 7 %; convective 6 h: 0.0 % above zi, bins within 6 %; stable 1 h: 0.0 % above zi, bins within 4 %; stable 3 h: 0.0 % above zi, bins within 1 %; stable 6 h: 0.0 % above zi, bins within 3 %",
+  "verdict": "pass",
+  "seconds": 1.7
+ },
+ "puff": {
+  "name": "Instantaneous Gaussian puff (concentration)",
+  "kind": "stochastic",
+  "particles": 400000,
+  "criterion": "period-average concentration in cells above 1 % of the peak against the exact puff: |FB| < 0.02, NMSE < 0.05, FAC2 > 0.97",
+  "rows": [
+   {
+    "hour": 1,
+    "vs_expected": {
+     "cells": 95,
+     "fb": -0.0005873639226232483,
+     "nmse": 8.951922375495466e-05,
+     "fac2": 1.0,
+     "total_ratio": 0.999838917815721
+    },
+    "estimator_vs_continuous": {
+     "cells": 79,
+     "fb": -0.008823391031598835,
+     "nmse": 0.2424142211007865,
+     "fac2": 1.0,
+     "total_ratio": 1.0102655968242167
+    }
+   },
+   {
+    "hour": 3,
+    "vs_expected": {
+     "cells": 1173,
+     "fb": 0.0004382492326542714,
+     "nmse": 0.0009543814766493731,
+     "fac2": 1.0,
+     "total_ratio": 1.000411759379838
+    },
+    "estimator_vs_continuous": {
+     "cells": 1106,
+     "fb": -0.009831763724577402,
+     "nmse": 0.01589579333465311,
+     "fac2": 1.0,
+     "total_ratio": 0.9940359595659597
+    }
+   },
+   {
+    "hour": 6,
+    "vs_expected": {
+     "cells": 4352,
+     "fb": 0.00015983512531341374,
+     "nmse": 0.00375099548016214,
+     "fac2": 0.9981617647058824,
+     "total_ratio": 1.0002321113973367
+    },
+    "estimator_vs_continuous": {
+     "cells": 4257,
+     "fb": -0.005289352991576508,
+     "nmse": 0.003918930054875377,
+     "fac2": 1.0,
+     "total_ratio": 0.996263907688164
+    }
+   }
+  ],
+  "mass_in_grid_kg": 1.0000000000000229,
+  "result": "hour 1: FB -0.001, NMSE 0.000, FAC2 1.000; hour 3: FB +0.000, NMSE 0.001, FAC2 1.000; hour 6: FB +0.000, NMSE 0.004, FAC2 0.998",
+  "verdict": "pass",
+  "seconds": 3.5
+ },
+ "plume": {
+  "name": "Continuous Gaussian plume (concentration)",
+  "kind": "stochastic",
+  "particles": 60000,
+  "criterion": "as the puff: |FB| < 0.02, NMSE < 0.05, FAC2 > 0.97 in cells above 1 % of the peak",
+  "rows": [
+   {
+    "hour": 5,
+    "vs_expected": {
+     "cells": 751,
+     "fb": 0.003302876821958294,
+     "nmse": 0.006258388405941079,
+     "fac2": 1.0,
+     "total_ratio": 1.0100857005836141
+    },
+    "estimator_vs_continuous": {
+     "cells": 547,
+     "fb": -0.03797264800494829,
+     "nmse": 0.3482470855140621,
+     "fac2": 1.0,
+     "total_ratio": 0.9716963277309986
+    }
+   },
+   {
+    "hour": 6,
+    "vs_expected": {
+     "cells": 938,
+     "fb": -5.5196231081315756e-05,
+     "nmse": 0.007970134694341111,
+     "fac2": 1.0,
+     "total_ratio": 1.0059602271473862
+    },
+    "estimator_vs_continuous": {
+     "cells": 659,
+     "fb": -0.03459266482068049,
+     "nmse": 0.34348557150506437,
+     "fac2": 1.0,
+     "total_ratio": 0.9754519480757844
+    }
+   }
+  ],
+  "result": "hour 5: FB +0.003, NMSE 0.006, FAC2 1.000; hour 6: FB -0.000, NMSE 0.008, FAC2 1.000",
+  "verdict": "pass",
+  "seconds": 1.3
+ },
+ "shear": {
+  "name": "Vertical wind shear",
+  "kind": "deterministic + stochastic",
+  "particles": 40000,
+  "criterion": "no turbulence: x = a z t within 0.1 %; with turbulence: mean within 1 %, variance (2/3) K a^2 t^3 + Taylor within the sampling interval + 2 %",
+  "rows": [
+   {
+    "hour": 2,
+    "var_ratio": 0.9611229278827808,
+    "shear_share": 0.3570360195979909,
+    "mean_ratio": 1.0001523465201965,
+    "ground_fraction": 0.0
+   },
+   {
+    "hour": 4,
+    "var_ratio": 0.9723364688103704,
+    "shear_share": 0.5726841932012166,
+    "mean_ratio": 1.000237343100357,
+    "ground_fraction": 0.0
+   },
+   {
+    "hour": 6,
+    "var_ratio": 0.979102947122703,
+    "shear_share": 0.7039801739892447,
+    "mean_ratio": 1.0004227126059257,
+    "ground_fraction": 2.5e-05
+   }
+  ],
+  "deterministic_max_rel_error": 1.6168794698185392e-15,
+  "result": "deterministic error 0.000 %; 2 h: var x0.961 (shear 36 % of it), 4 h: var x0.972 (shear 57 % of it), 6 h: var x0.979 (shear 70 % of it)",
+  "verdict": "pass",
+  "seconds": 0.7
+ },
+ "timestep": {
+  "name": "Time-step convergence",
+  "kind": "deterministic + stochastic",
+  "criterion": "Petterssen scheme second order in a solid-body vortex (observed order > 1.7); the Taylor spread at 24 h the same at 60, 15 and 5 min steps",
+  "rows": [
+   {
+    "dt_max_min": 60,
+    "radius_error_m": 54.10691747785677,
+    "phase_error_deg": 1.0354981433194426
+   },
+   {
+    "dt_max_min": 30,
+    "radius_error_m": 52.92734528215078,
+    "phase_error_deg": 1.0242504786759845
+   },
+   {
+    "dt_max_min": 15,
+    "radius_error_m": 6.6238689775709645,
+    "phase_error_deg": 0.2581716525753104
+   },
+   {
+    "dt_max_min": 8,
+    "radius_error_m": 0.9525362217245856,
+    "phase_error_deg": 0.07090898812344466
+   },
+   {
+    "dt_max_min": 4,
+    "radius_error_m": 0.1298297802277375,
+    "phase_error_deg": 0.01975662134167671
+   },
+   {
+    "dt_max_min": 2,
+    "radius_error_m": 0.01793838380399393,
+    "phase_error_deg": 0.00605039996685202
+   }
+  ],
+  "observed_order": 2.0953904411915096,
+  "taylor_24h_by_dt": {
+   "60": 1.0055037348404596,
+   "15": 0.9720461062480121,
+   "5": 0.9935483402783122
+  },
+  "result": "order 2.10; radius error after one turn 54 m at 60 min, 0.02 m at 2 min; Taylor var ratio at 24 h 60 min 1.006, 15 min 0.972, 5 min 0.994",
+  "verdict": "pass",
+  "seconds": 1.4
+ },
+ "particles": {
+  "name": "Particle-count convergence",
+  "kind": "stochastic",
+  "criterion": "relative RMSE against the exact expectation falls as N^-1/2 (fitted slope -0.4 to -0.6)",
+  "rows": [
+   {
+    "particles": 1000,
+    "rel_rmse": 0.8790738955344504,
+    "fb": -0.006855705342123385
+   },
+   {
+    "particles": 3000,
+    "rel_rmse": 0.4953910988819071,
+    "fb": 0.002728949844285335
+   },
+   {
+    "particles": 10000,
+    "rel_rmse": 0.2735971462998813,
+    "fb": -0.00246745443911188
+   },
+   {
+    "particles": 30000,
+    "rel_rmse": 0.14853945144205657,
+    "fb": 0.00027571934891880835
+   },
+   {
+    "particles": 100000,
+    "rel_rmse": 0.08971273506861328,
+    "fb": 0.0006029877421346033
+   },
+   {
+    "particles": 300000,
+    "rel_rmse": 0.045962161981233804,
+    "fb": -0.00030387136940974926
+   }
+  ],
+  "slope": -0.510360380192985,
+  "result": "slope -0.51; RMSE 0.88 at 1000 particles, 0.046 at 300 000",
+  "verdict": "pass",
+  "seconds": 3.3
+ },
+ "reconstruction": {
+  "name": "Sensitivity to concentration reconstruction",
+  "kind": "stochastic",
+  "criterion": "unbiased against the cell- and period-averaged truth at every cell size (|FB| < 0.02); smoothing of the peak and the end-of-step time sampling reported",
+  "rows": [
+   {
+    "spacing_deg": 0.025,
+    "step_s": 416.9809749170953,
+    "vs_expected": {
+     "cells": 8185,
+     "fb": -0.0009674496786417288,
+     "nmse": 0.017114948290717368,
+     "fac2": 0.9755650580329872,
+     "total_ratio": 0.9983539299923189
+    },
+    "sampling_vs_continuous": {
+     "cells": 7950,
+     "fb": -0.005070113280387402,
+     "nmse": 0.004107751571656754,
+     "fac2": 1.0,
+     "total_ratio": 0.9966072974843396
+    },
+    "peak_lowest_layer_ratio_to_point": 1.0577728264291393
+   },
+   {
+    "spacing_deg": 0.05,
+    "step_s": 600.0,
+    "vs_expected": {
+     "cells": 2087,
+     "fb": -1.4281019311900125e-05,
+     "nmse": 0.00719112463523139,
+     "fac2": 0.9971250598945856,
+     "total_ratio": 1.0003528637055912
+    },
+    "sampling_vs_continuous": {
+     "cells": 2012,
+     "fb": -0.007577527052051041,
+     "nmse": 0.0087838658747392,
+     "fac2": 1.0,
+     "total_ratio": 0.9950070525579523
+    },
+    "peak_lowest_layer_ratio_to_point": 1.0009398829978653
+   },
+   {
+    "spacing_deg": 0.1,
+    "step_s": 600.0,
+    "vs_expected": {
+     "cells": 539,
+     "fb": -0.0007847870993948215,
+     "nmse": 0.002053070220727017,
+     "fac2": 1.0,
+     "total_ratio": 0.998863070343711
+    },
+    "sampling_vs_continuous": {
+     "cells": 508,
+     "fb": -0.007463948700522416,
+     "nmse": 0.008569528730958818,
+     "fac2": 1.0,
+     "total_ratio": 0.9950070525580461
+    },
+    "peak_lowest_layer_ratio_to_point": 0.9088028978313156
+   },
+   {
+    "spacing_deg": 0.2,
+    "step_s": 600.0,
+    "vs_expected": {
+     "cells": 148,
+     "fb": 5.9712426505807194e-05,
+     "nmse": 0.0010969008725169491,
+     "fac2": 1.0,
+     "total_ratio": 1.0006548730817604
+    },
+    "sampling_vs_continuous": {
+     "cells": 137,
+     "fb": -0.007733529745611982,
+     "nmse": 0.008036795599010414,
+     "fac2": 1.0,
+     "total_ratio": 0.9950070525586846
+    },
+    "peak_lowest_layer_ratio_to_point": 0.8139617379163793
+   }
+  ],
+  "result": "0.025\u00b0: FB -0.001, peak/point 1.06, sampling NMSE 0.004; 0.05\u00b0: FB -0.000, peak/point 1.00, sampling NMSE 0.009; 0.1\u00b0: FB -0.001, peak/point 0.91, sampling NMSE 0.009; 0.2\u00b0: FB +0.000, peak/point 0.81, sampling NMSE 0.008",
+  "verdict": "pass",
+  "seconds": 3.1
+ },
+ "shear_dt": {
+  "name": "Vertical wind shear against the step (diagnostic)",
+  "kind": "deterministic + stochastic",
+  "particles": 40000,
+  "criterion": "diagnostic: the bias of experiment 7 should shrink with the step",
+  "rows": [
+   {
+    "dt_max_min": 60,
+    "var_ratio_2h": 0.9603791540339844,
+    "var_ratio_4h": 0.9666353543631335,
+    "var_ratio_6h": 0.9730440852048275
+   },
+   {
+    "dt_max_min": 15,
+    "var_ratio_2h": 0.965905110617577,
+    "var_ratio_4h": 0.9719102128488811,
+    "var_ratio_6h": 0.9779620914576856
+   },
+   {
+    "dt_max_min": 5,
+    "var_ratio_2h": 0.9775351836843331,
+    "var_ratio_4h": 0.9838318792983632,
+    "var_ratio_6h": 0.9878761924261733
+   },
+   {
+    "dt_max_min": 2,
+    "var_ratio_2h": 0.9831360180366624,
+    "var_ratio_4h": 0.9865865991459847,
+    "var_ratio_6h": 0.9887861899380828
+   }
+  ],
+  "result": "60 min: 0.960 at 2 h, 15 min: 0.966 at 2 h, 5 min: 0.978 at 2 h, 2 min: 0.983 at 2 h",
+  "verdict": "info",
+  "seconds": 11.8
+ }
+}

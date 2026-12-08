@@ -1,0 +1,17 @@
+{
+  "spec_version": 1,
+  "name": "sources_and_release",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 18,
+  "direction": "forward",
+  "time_step_minutes": 5,
+  "turbulence": 0.5,
+  "release": {"start_hour": 0, "end_hour": 6, "every_hours": 3, "interval_minutes": 20, "particles": 30},
+  "sources": [
+    {"name": "Point at 50 m", "lat": 24.45, "lon": 54.38, "height_m": 50},
+    {"name": "Column 0 to 1000 m", "lat": 24.20, "lon": 55.00, "height_m": 0, "top_m": 1000},
+    {"name": "Area", "box": [23.8, 24.2, 53.6, 54.2], "height_m": 2,
+     "release": {"start_hour": 2, "end_hour": 10, "every_hours": 4, "interval_minutes": 60, "particles": 60}},
+    {"name": "Two puffs", "lat": 25.30, "lon": 55.40, "height_m": 200, "releases": [[1.5, 40], [7.25, 80]]}
+  ]
+}

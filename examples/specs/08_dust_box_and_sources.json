@@ -1,0 +1,19 @@
+{
+  "spec_version": 1,
+  "name": "dust_box_and_sources",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc"],
+  "hours": 24,
+  "release": {"start_hour": 0, "end_hour": 11, "particles": 100},
+  "sources": [{"name": "Quarry", "box": [24.0, 24.1, 55.6, 55.7], "height_m": 0, "top_m": 20,
+               "rates": {"PM10": 0.05}}],
+  "dust": {"box": [28.0, 33.0, 42.0, 48.0], "scheme": "filtered", "scale": 0.5, "threshold_factor": 1.2,
+           "particles_per_hour": 1000, "start_hour": 0, "end_hour": 11},
+  "dispersion": {
+    "units": "t",
+    "pollutants": [{"name": "PM10", "rate": 0.05, "bins": [[2.5, 30], [10, 70]], "density": 2.5,
+                    "dry_deposition": "settling"}],
+    "by_source": true,
+    "grid": {"spacing_deg": 0.2, "span_lat_deg": 14, "span_lon_deg": 16, "centre": [27, 50],
+             "layer_tops_m": [100], "averaging_hours": 1}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "spec_version": 1,
+  "name": "reactor_release",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc", "wrfout_d01_2026-03-27_00_00_00.nc"],
+  "hours": 48,
+  "release": {"start_hour": 0, "end_hour": 23, "every_hours": 1, "interval_minutes": 15, "particles": 80},
+  "sources": [{"name": "Coastal reactor", "lat": 28.83, "lon": 50.89, "height_m": 0, "top_m": 500}],
+  "dispersion": {
+    "units": "Bq",
+    "pollutants": [
+      {"name": "Xe133", "rate": 3600, "dry_deposition": "none", "half_life_days": 5.22},
+      {"name": "I131", "rate": 3600, "dry_deposition": "explicit", "dry_velocity": 0.01, "henry": 0.08,
+       "half_life_days": 8.02},
+      {"name": "Cs137", "rate": 3600, "bins": [[0.7, 100]], "density": 1.8, "dry_deposition": "explicit",
+       "dry_velocity": 0.001, "in_cloud": 320000, "below_cloud": 0.00008, "half_life_days": 11000},
+      {"name": "Sr90", "rate": 3600, "bins": [[0.7, 100]], "density": 1.8, "dry_deposition": "explicit",
+       "dry_velocity": 0.001, "in_cloud": 320000, "below_cloud": 0.00008, "half_life_days": 10500}
+    ],
+    "grid": {"spacing_deg": 0.1, "span_lat_deg": 14, "span_lon_deg": 14, "centre": [26.5, 52.5],
+             "layer_tops_m": [100], "averaging_hours": 1},
+    "receptors": [{"name": "Kuwait City", "lat": 29.37, "lon": 47.98}, {"name": "Doha", "lat": 25.29, "lon": 51.53},
+                  {"name": "Abu Dhabi", "lat": 24.45, "lon": 54.38}]
+  }
+}

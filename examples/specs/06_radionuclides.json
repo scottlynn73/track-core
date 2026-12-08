@@ -1,0 +1,20 @@
+{
+  "spec_version": 1,
+  "name": "radionuclides",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 24,
+  "release": {"start_hour": 2, "end_hour": 5, "particles": 150, "interval_minutes": 10},
+  "sources": [{"name": "Vent", "lat": 23.96, "lon": 52.24, "height_m": 40, "top_m": 120}],
+  "dispersion": {
+    "units": "Bq",
+    "pollutants": [
+      {"name": "Cs137", "rate": 1e12, "bins": [[0.7, 100]], "density": 1.9, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005, "half_life_days": 11000},
+      {"name": "I131", "rate": 5e12, "dry_deposition": "explicit", "dry_velocity": 0.01, "henry": 3.0,
+       "half_life_days": 8.02}
+    ],
+    "grid": {"spacing_deg": 0.05, "span_lat_deg": 5, "span_lon_deg": 5, "layer_tops_m": [100],
+             "averaging_hours": 6},
+    "receptors": [{"name": "Coast", "lat": 24.10, "lon": 52.70}]
+  }
+}

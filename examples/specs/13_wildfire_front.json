@@ -1,0 +1,126 @@
+{
+  "spec_version": 1,
+  "name": "wildfire_front",
+  "wrf_files": [
+    "wrfout_d01_2026-02-19_00_00_00.nc"
+  ],
+  "hours": 24,
+  "release": {
+    "start_hour": 0,
+    "end_hour": 17,
+    "every_hours": 1,
+    "interval_minutes": 20,
+    "particles": 60
+  },
+  "sources": [
+    {
+      "name": "Front 00-05 h",
+      "group": "Wildfire",
+      "box": [
+        36.5,
+        36.55,
+        50.0,
+        50.2
+      ],
+      "height_m": 0,
+      "top_m": 1500,
+      "release": {
+        "start_hour": 0,
+        "end_hour": 5,
+        "every_hours": 1,
+        "interval_minutes": 20,
+        "particles": 60
+      }
+    },
+    {
+      "name": "Front 06-11 h",
+      "group": "Wildfire",
+      "box": [
+        36.55,
+        36.6,
+        50.05,
+        50.3
+      ],
+      "height_m": 0,
+      "top_m": 1500,
+      "release": {
+        "start_hour": 6,
+        "end_hour": 11,
+        "every_hours": 1,
+        "interval_minutes": 20,
+        "particles": 60
+      }
+    },
+    {
+      "name": "Front 12-17 h",
+      "group": "Wildfire",
+      "box": [
+        36.6,
+        36.65,
+        50.1,
+        50.4
+      ],
+      "height_m": 0,
+      "top_m": 1000,
+      "release": {
+        "start_hour": 12,
+        "end_hour": 17,
+        "every_hours": 1,
+        "interval_minutes": 20,
+        "particles": 60
+      },
+      "rates": {
+        "PM2.5": 10.8,
+        "CO": 81
+      }
+    }
+  ],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {
+        "name": "PM2.5",
+        "rate": 21.6,
+        "bins": [
+          [
+            0.8,
+            100
+          ]
+        ],
+        "density": 2.0,
+        "dry_deposition": "settling",
+        "in_cloud": 320000,
+        "below_cloud": 5e-05
+      },
+      {
+        "name": "CO",
+        "rate": 162,
+        "dry_deposition": "none"
+      }
+    ],
+    "grid": {
+      "spacing_deg": 0.05,
+      "span_lat_deg": 5,
+      "span_lon_deg": 6,
+      "centre": [
+        36.5,
+        51
+      ],
+      "layer_tops_m": [
+        100
+      ],
+      "averaging_hours": 1
+    },
+    "receptors": [
+      {
+        "name": "Town",
+        "lat": 36.2,
+        "lon": 51.4
+      }
+    ],
+    "aq": {
+      "window_hours": 8,
+      "limit": 15
+    }
+  }
+}

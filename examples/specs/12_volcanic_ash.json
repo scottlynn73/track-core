@@ -1,0 +1,23 @@
+{
+  "spec_version": 1,
+  "name": "volcanic_ash",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc"],
+  "hours": 24,
+  "release": {"start_hour": 0, "end_hour": 5, "every_hours": 1, "interval_minutes": 10, "particles": 300},
+  "sources": [{"name": "Volcano", "lat": 28.60, "lon": 61.13, "height_m": 1000, "top_m": 14000}],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {"name": "Ash", "rate": 2880000,
+       "bins": [[0.6, 5], [2, 15], [6, 30], [20, 35], [150, 15]], "density": 2.5, "shape": -0.7,
+       "dry_deposition": "settling", "in_cloud": 320000, "below_cloud": 0.00005},
+      {"name": "SO2", "rate": 1000, "dry_deposition": "resistance", "molecular_weight": 64.07,
+       "dry_henry": 100000, "henry": 1.24},
+      {"name": "HCl", "rate": 100, "dry_deposition": "explicit", "dry_velocity": 0.02, "henry": 10000},
+      {"name": "HF", "rate": 20, "dry_deposition": "explicit", "dry_velocity": 0.02, "henry": 10000}
+    ],
+    "by_source": false,
+    "grid": {"spacing_deg": 0.25, "span_lat_deg": 20, "span_lon_deg": 30, "centre": [27, 55],
+             "layer_tops_m": [3000, 6000, 9000, 12000, 15000], "averaging_hours": 3}
+  }
+}

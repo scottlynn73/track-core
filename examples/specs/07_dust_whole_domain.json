@@ -1,0 +1,18 @@
+{
+  "spec_version": 1,
+  "name": "dust_domain",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc"],
+  "hours": 24,
+  "dust": {"scheme": "wrf", "scale": 1.0, "particles_per_hour": 2000, "start_hour": 0, "end_hour": 17},
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {"name": "Dust", "bins": [[2.5, 20], [10, 80]], "density": 2.5, "shape": -0.8, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005}
+    ],
+    "grid": {"spacing_deg": 0.25, "span_lat_deg": 36, "span_lon_deg": 40, "centre": [23, 54],
+             "layer_tops_m": [100, 1000, 3000], "averaging_hours": 3},
+    "receptors": [{"name": "Abu Dhabi", "lat": 24.45, "lon": 54.38}, {"name": "Kuwait", "lat": 29.37, "lon": 47.98}],
+    "aq": {"window_hours": 24, "limit": 150}
+  }
+}

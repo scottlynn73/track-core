@@ -1,0 +1,12 @@
+pass  Uniform-wind advection: largest error 3.29 m  (0.3 s)
+FAIL  Homogeneous horizontal diffusion (Taylor): 1 h: x 1.119, y 1.104, 3 h: x 1.046, y 1.029, 6 h: x 1.021, y 1.016, 12 h: x 1.007, y 1.002, 24 h: x 1.002, y 0.995  (0.7 s)
+pass  Vertical diffusion with reflection at the ground: 1 h: KS 0.0068 (crit 0.0081), 3 h: KS 0.0078 (crit 0.0081), 6 h: KS 0.0067 (crit 0.0081), 12 h: KS 0.0045 (crit 0.0081)  (0.5 s)
+pass  Well-mixed condition, Kantha-Clayson boundary layers: neutral 1 h: 0.0 % above zi, bins within 1 %; neutral 3 h: 0.0 % above zi, bins within 3 %; neutral 6 h: 0.0 % above zi, bins within 3 %; convective 1 h: 0.0 % above zi, bins within 4 %; convective 3 h: 0.0 % above zi, bins within 5 %; convective 6 h: 0.0 % above zi, bins within 3 %; stable 1 h: 0.0 % above zi, bins within 3 %; stable 3 h: 0.0 % above zi, bins within 2 %; stable 6 h: 0.0 % above zi, bins within 3 %  (2.3 s)
+pass  Instantaneous Gaussian puff (concentration): hour 1: FB -0.001, NMSE 0.000, FAC2 1.000; hour 3: FB -0.001, NMSE 0.001, FAC2 1.000; hour 6: FB -0.000, NMSE 0.005, FAC2 0.997  (4.5 s)
+pass  Continuous Gaussian plume (concentration): hour 5: FB +0.013, NMSE 0.011, FAC2 1.000; hour 6: FB +0.007, NMSE 0.012, FAC2 1.000  (1.4 s)
+FAIL  Vertical wind shear: deterministic error 0.000 %; 2 h: var x0.948 (shear 36 % of it), 4 h: var x0.965 (shear 57 % of it), 6 h: var x0.972 (shear 70 % of it)  (0.9 s)
+pass  Mass conservation: passive gas: 1.3e-15, decay, half-life 6 h: 4.0e-14, dry deposition 0.02 m/s: 0.0e+00  (0.4 s)
+pass  Time-step convergence: order 2.10; radius error after one turn 54 m at 60 min, 0.02 m at 2 min; Taylor var ratio at 24 h 60 min 1.002, 15 min 1.003, 5 min 1.013  (1.9 s)
+pass  Particle-count convergence: slope -0.50; RMSE 0.90 at 1000 particles, 0.053 at 300 000  (3.9 s)
+pass  Sensitivity to concentration reconstruction: 0.025°: FB -0.003, peak/point 1.12, sampling NMSE 0.004; 0.05°: FB -0.002, peak/point 0.96, sampling NMSE 0.016; 0.1°: FB -0.004, peak/point 0.87, sampling NMSE 0.058; 0.2°: FB -0.001, peak/point 0.80, sampling NMSE 0.055  (3.6 s)
+wrote validation/results/verification.json

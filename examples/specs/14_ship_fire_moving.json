@@ -1,0 +1,195 @@
+{
+  "spec_version": 1,
+  "name": "ship_fire",
+  "wrf_files": [
+    "wrfout_d01_2026-02-19_00_00_00.nc"
+  ],
+  "hours": 24,
+  "release": {
+    "start_hour": 0,
+    "end_hour": 7,
+    "every_hours": 1,
+    "interval_minutes": 15,
+    "particles": 80
+  },
+  "sources": [
+    {
+      "name": "Ship hour 0",
+      "group": "Ship fire",
+      "lat": 26.5,
+      "lon": 52.3,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 0,
+        "end_hour": 0,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 1",
+      "group": "Ship fire",
+      "lat": 26.53,
+      "lon": 52.36,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 1,
+        "end_hour": 1,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 2",
+      "group": "Ship fire",
+      "lat": 26.56,
+      "lon": 52.42,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 2,
+        "end_hour": 2,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 3",
+      "group": "Ship fire",
+      "lat": 26.59,
+      "lon": 52.47,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 3,
+        "end_hour": 3,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 4",
+      "group": "Ship fire",
+      "lat": 26.62,
+      "lon": 52.52,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 4,
+        "end_hour": 4,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 5",
+      "group": "Ship fire",
+      "lat": 26.64,
+      "lon": 52.57,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 5,
+        "end_hour": 5,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 6",
+      "group": "Ship fire",
+      "lat": 26.66,
+      "lon": 52.61,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 6,
+        "end_hour": 6,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    },
+    {
+      "name": "Ship hour 7",
+      "group": "Ship fire",
+      "lat": 26.68,
+      "lon": 52.65,
+      "height_m": 20,
+      "heat_mw": 1228,
+      "release": {
+        "start_hour": 7,
+        "end_hour": 7,
+        "every_hours": 1,
+        "interval_minutes": 15,
+        "particles": 80
+      }
+    }
+  ],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {
+        "name": "PM2.5",
+        "rate": 16.2,
+        "bins": [
+          [
+            0.8,
+            100
+          ]
+        ],
+        "density": 2.0,
+        "dry_deposition": "settling",
+        "in_cloud": 320000,
+        "below_cloud": 5e-05
+      },
+      {
+        "name": "SO2",
+        "rate": 7.7,
+        "dry_deposition": "resistance",
+        "molecular_weight": 64.07,
+        "dry_henry": 100000,
+        "henry": 1.24
+      },
+      {
+        "name": "CO",
+        "rate": 9.7,
+        "dry_deposition": "none"
+      }
+    ],
+    "grid": {
+      "spacing_deg": 0.05,
+      "span_lat_deg": 6,
+      "span_lon_deg": 6,
+      "centre": [
+        26.0,
+        53.5
+      ],
+      "layer_tops_m": [
+        100,
+        1000
+      ],
+      "averaging_hours": 1
+    },
+    "receptors": [
+      {
+        "name": "Island",
+        "lat": 26.53,
+        "lon": 53.98
+      },
+      {
+        "name": "Coast",
+        "lat": 25.8,
+        "lon": 55.95
+      }
+    ]
+  }
+}

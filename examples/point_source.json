@@ -1,0 +1,22 @@
+{
+  "spec_version": 1,
+  "name": "stack",
+  "wrf_files": ["/path/to/wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 12,
+  "time_step_minutes": 10,
+  "release": {"start_hour": 0, "end_hour": 5, "particles": 200, "interval_minutes": 15},
+  "sources": [
+    {"name": "Stack A", "lat": 24.45, "lon": 54.38, "height_m": 60, "heat_mw": 5, "rates": {"SO2": 2.0}}
+  ],
+  "dispersion": {
+    "units": "kg",
+    "pollutants": [
+      {"name": "SO2", "rate": 1.0, "dry_deposition": "resistance", "henry": 1.24,
+       "molecular_weight": 64, "dry_henry": 1e5}
+    ],
+    "grid": {"spacing_deg": 0.02, "span_lat_deg": 2, "span_lon_deg": 2, "layer_tops_m": [100]},
+    "receptors": [{"name": "Near (4 km W)", "lat": 24.45, "lon": 54.34},
+                  {"name": "Far (45 km WSW)", "lat": 24.39, "lon": 53.94}],
+    "aq": {"window_hours": 1, "limit": 350}
+  }
+}

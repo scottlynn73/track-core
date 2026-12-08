@@ -1,0 +1,21 @@
+{
+  "spec_version": 1,
+  "name": "idealised_tracers",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 24,
+  "release": {"start_hour": 0, "end_hour": 5, "every_hours": 1, "particles": 80},
+  "sources": [{"name": "Unit source", "lat": 26.20, "lon": 50.60, "height_m": 10}],
+  "dispersion": {
+    "units": "g",
+    "pollutants": [
+      {"name": "Air tracer", "rate": 1, "dry_deposition": "none"},
+      {"name": "Fine particle", "rate": 1, "bins": [[0.8, 100]], "density": 2.0, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005},
+      {"name": "Coarse particle", "rate": 1, "bins": [[10, 100]], "density": 1.5, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005},
+      {"name": "Decaying gas", "rate": 1, "dry_deposition": "none", "half_life_days": 0.25}
+    ],
+    "grid": {"spacing_deg": 0.1, "span_lat_deg": 10, "span_lon_deg": 10, "layer_tops_m": [100],
+             "averaging_hours": 1}
+  }
+}

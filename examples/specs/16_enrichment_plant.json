@@ -1,0 +1,20 @@
+{
+  "spec_version": 1,
+  "name": "enrichment_plant",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 18,
+  "time_step_minutes": 5,
+  "release": {"start_hour": 2, "end_hour": 7, "every_hours": 1, "interval_minutes": 10, "particles": 100},
+  "sources": [{"name": "Process building", "box": [33.720, 33.725, 51.725, 51.731], "height_m": 0, "top_m": 30}],
+  "dispersion": {
+    "units": "kg",
+    "pollutants": [
+      {"name": "HF", "rate": 70, "dry_deposition": "explicit", "dry_velocity": 0.02, "henry": 10000},
+      {"name": "UO2F2", "rate": 260, "bins": [[1.0, 100]], "density": 6.4, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005}
+    ],
+    "grid": {"spacing_deg": 0.01, "span_lat_deg": 1, "span_lon_deg": 1, "layer_tops_m": [10, 100],
+             "averaging_hours": 1},
+    "receptors": [{"name": "Nearest town", "lat": 33.66, "lon": 51.80}]
+  }
+}

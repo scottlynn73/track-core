@@ -1,0 +1,21 @@
+{
+  "spec_version": 1,
+  "name": "explosion",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 12,
+  "time_step_minutes": 5,
+  "release": {"start_hour": 0, "end_hour": 11, "every_hours": 1, "particles": 100},
+  "sources": [{"name": "Warehouse explosion", "lat": 25.01, "lon": 55.06, "height_m": 0, "top_m": 1500,
+               "releases": [[3.0, 400]]}],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {"name": "PM10", "rate": 3.0, "bins": [[0.8, 25], [6, 75]], "density": 1.5, "dry_deposition": "settling",
+       "in_cloud": 320000, "below_cloud": 0.00005},
+      {"name": "NOx", "rate": 5.0, "dry_deposition": "explicit", "dry_velocity": 0.001}
+    ],
+    "grid": {"spacing_deg": 0.02, "span_lat_deg": 3, "span_lon_deg": 3, "layer_tops_m": [100],
+             "averaging_hours": 1},
+    "receptors": [{"name": "Residential area", "lat": 25.07, "lon": 55.14}]
+  }
+}

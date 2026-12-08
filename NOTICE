@@ -1,0 +1,35 @@
+track-core
+Copyright (c) 2026 Dr Scott Hamilton. All rights reserved, except as granted below.
+
+Dr Scott Hamilton is the author and sole copyright holder of track-core: its source code, documentation,
+examples, tests, reference data and the results in docs/provenance.
+
+track-core is licensed to you under the GNU Affero General Public License, version 3 only (AGPL-3.0-only),
+whose full text is in LICENSE. The folder docs/provenance/tracer-validation is licensed under the GNU General
+Public License, version 3 (GPL-3.0), whose full text is in that folder's LICENSE. The licence is a grant of
+permission; it does not transfer ownership of the copyright, and it does not place track-core in the public
+domain.
+
+Additional terms under section 7 of the AGPL-3.0 (and of the GPL-3.0 for the folder it covers):
+
+  a. Attribution. Every copy and every modified version, in source or object form, must keep this NOTICE
+     file, the copyright notices in the source files, and the author attribution "Dr Scott Hamilton"
+     (section 7(b)).
+
+  b. Modified versions. A modified version must be marked as changed, in reasonable ways, as different from
+     the original, and must not be presented as the original or as made or endorsed by Dr Scott Hamilton
+     (section 7(c)).
+
+  c. Names. This licence grants no right to use the name "track-core" or the name of Dr Scott Hamilton as a
+     trademark, as a product or service name, or to suggest endorsement, except to describe the origin of
+     the work truthfully (section 7(e)).
+
+Other licensing. The copyright holder may license track-core on terms other than the AGPL, for example for
+use in a product whose source code is not released. Such terms are available only by written agreement with
+Dr Scott Hamilton.
+
+Contributions. Contributions are accepted only with a signed contributor agreement that assigns or licenses
+the contributor's copyright to Dr Scott Hamilton.
+
+No warranty. track-core is provided "as is", without warranty of any kind; see sections 15 and 16 of the
+licence.

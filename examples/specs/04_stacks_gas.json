@@ -1,0 +1,29 @@
+{
+  "spec_version": 1,
+  "name": "stacks_gas",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 24,
+  "time_step_minutes": 10,
+  "turbulence": 1.0,
+  "release": {"start_hour": 0, "end_hour": 23, "every_hours": 1, "interval_minutes": 15, "particles": 40},
+  "sources": [
+    {"name": "Stack 1", "lat": 24.30, "lon": 54.60, "height_m": 80, "heat_mw": 30, "group": "Power station",
+     "rates": {"SO2": 400}},
+    {"name": "Stack 2", "lat": 24.31, "lon": 54.61, "height_m": 80, "heat_mw": 30, "group": "Power station",
+     "rates": {"SO2": 400}},
+    {"name": "Flare", "lat": 24.10, "lon": 54.40, "height_m": 30, "heat_mw": 5, "rates": {"SO2": 50}}
+  ],
+  "dispersion": {
+    "units": "kg",
+    "pollutants": [
+      {"name": "SO2", "rate": 100, "dry_deposition": "resistance", "molecular_weight": 64, "reactivity": 0,
+       "diffusivity_ratio": 1.9, "dry_henry": 100000, "henry": 1.24}
+    ],
+    "by_source": true,
+    "grid": {"spacing_deg": 0.02, "span_lat_deg": 2.0, "span_lon_deg": 2.0, "centre": [24.4, 54.6],
+             "layer_tops_m": [50, 200, 1000], "averaging_hours": 1, "sample_start_hour": 1,
+             "sample_stop_hour": 24},
+    "receptors": [{"name": "Town", "lat": 24.45, "lon": 54.80}, {"name": "Village", "lat": 24.20, "lon": 54.90}],
+    "aq": {"window_hours": 8, "limit": 350, "percentile": 99.7}
+  }
+}

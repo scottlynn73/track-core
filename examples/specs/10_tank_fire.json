@@ -1,0 +1,78 @@
+{
+  "spec_version": 1,
+  "name": "tank_fire",
+  "wrf_files": [
+    "wrfout_d01_2026-03-26_00_00_00.nc",
+    "wrfout_d01_2026-03-27_00_00_00.nc"
+  ],
+  "hours": 48,
+  "release": {
+    "start_hour": 0,
+    "end_hour": 47,
+    "every_hours": 1,
+    "interval_minutes": 15,
+    "particles": 40
+  },
+  "sources": [
+    {
+      "name": "Tank fire",
+      "lat": 26.64,
+      "lon": 50.16,
+      "height_m": 500,
+      "top_m": 2500
+    }
+  ],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {
+        "name": "PM2.5",
+        "rate": 32.4,
+        "bins": [
+          [
+            0.8,
+            100
+          ]
+        ],
+        "density": 2.0,
+        "dry_deposition": "settling",
+        "in_cloud": 320000,
+        "below_cloud": 5e-05
+      },
+      {
+        "name": "SO2",
+        "rate": 9.2,
+        "dry_deposition": "resistance",
+        "molecular_weight": 64.07,
+        "dry_henry": 100000,
+        "henry": 1.24
+      },
+      {
+        "name": "Passive gas",
+        "rate": 1.0,
+        "dry_deposition": "none"
+      }
+    ],
+    "grid": {
+      "spacing_deg": 0.05,
+      "span_lat_deg": 6,
+      "span_lon_deg": 6,
+      "layer_tops_m": [
+        100,
+        3000
+      ],
+      "averaging_hours": 1
+    },
+    "receptors": [
+      {
+        "name": "City",
+        "lat": 26.43,
+        "lon": 50.1
+      }
+    ],
+    "aq": {
+      "window_hours": 24,
+      "limit": 15
+    }
+  }
+}

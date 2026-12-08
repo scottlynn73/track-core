@@ -1,0 +1,30 @@
+{
+ "10 m": {
+  "n": 9,
+  "rhtd_median": 10.863083527215032,
+  "ahtd_median_km": 41.7068373491578,
+  "dz_mean_median_m": 13.939612826699213,
+  "hours_median": 48.0
+ },
+ "500 m": {
+  "n": 9,
+  "rhtd_median": 10.629593810174919,
+  "ahtd_median_km": 22.655533902797618,
+  "dz_mean_median_m": 45.92627502217605,
+  "hours_median": 29.0
+ },
+ "1500 m": {
+  "n": 9,
+  "rhtd_median": 7.762746824507554,
+  "ahtd_median_km": 28.67207826480394,
+  "dz_mean_median_m": 114.36438385318431,
+  "hours_median": 48.0
+ },
+ "3000 m": {
+  "n": 9,
+  "rhtd_median": 1.9860721364403728,
+  "ahtd_median_km": 21.680283993826826,
+  "dz_mean_median_m": 97.39734898694151,
+  "hours_median": 23.0
+ }
+}

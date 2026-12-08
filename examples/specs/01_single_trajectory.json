@@ -1,0 +1,9 @@
+{
+  "spec_version": 1,
+  "name": "single_trajectory",
+  "wrf_files": ["wrfout_d01_2026-02-19_00_00_00.nc"],
+  "hours": 24,
+  "turbulence": 0,
+  "release": {"start_hour": 0, "end_hour": 18, "every_hours": 6, "particles": 1},
+  "sources": [{"name": "Coast", "lat": 24.45, "lon": 54.38}]
+}

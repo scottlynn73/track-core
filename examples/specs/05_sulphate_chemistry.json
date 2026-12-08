@@ -1,0 +1,26 @@
+{
+  "spec_version": 1,
+  "name": "sulphate_chemistry",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc"],
+  "hours": 24,
+  "release": {"start_hour": 0, "end_hour": 11, "particles": 60, "interval_minutes": 30},
+  "sources": [{"name": "Smelter", "lat": 26.20, "lon": 50.60, "height_m": 120, "heat_mw": 15}],
+  "dispersion": {
+    "units": "t",
+    "pollutants": [
+      {"name": "SO2", "rate": 2.0, "dry_deposition": "explicit", "dry_velocity": 0.005, "henry": 1.24},
+      {"name": "SO4", "rate": 0, "bins": [[0.3, 40], [1.0, 60]], "density": 1.8, "shape": 1.0,
+       "dry_deposition": "settling", "in_cloud": 320000, "below_cloud": 0.00005},
+      {"name": "NOx", "rate": 1.5, "dry_deposition": "explicit", "dry_velocity": 0.001},
+      {"name": "PM10", "rate": 0.3, "bins": [[2.5, 30], [10, 70]], "density": 2.5, "shape": -0.8,
+       "dry_deposition": "settling", "in_cloud": 320000, "below_cloud": 0.00005}
+    ],
+    "conversions": [{"from": "SO2", "to": "SO4", "rate_pct_per_hour": 1.0, "mass_factor": 1.5}],
+    "by_source": false,
+    "resuspension_factor_per_m": 0.000001,
+    "grid": {"spacing_deg": 0.05, "span_lat_deg": 4, "span_lon_deg": 4, "layer_tops_m": [100],
+             "averaging_hours": 3},
+    "receptors": [{"name": "Downwind", "lat": 26.40, "lon": 51.00}],
+    "aq": {"window_hours": 24}
+  }
+}

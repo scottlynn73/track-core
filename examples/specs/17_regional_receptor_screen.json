@@ -1,0 +1,10 @@
+{
+  "spec_version": 1,
+  "name": "receptor_screen",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc", "wrfout_d01_2026-03-27_00_00_00.nc"],
+  "hours": 48,
+  "direction": "backward",
+  "turbulence": 1.0,
+  "release": {"start_hour": 23, "end_hour": 47, "every_hours": 12, "particles": 500},
+  "sources": [{"name": "Abu Dhabi", "lat": 24.45, "lon": 54.38, "height_m": 10}]
+}

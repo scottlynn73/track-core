@@ -1,0 +1,17 @@
+{
+  "spec_version": 1,
+  "name": "two_days",
+  "wrf_files": ["wrfout_d01_2026-03-26_00_00_00.nc", "wrfout_d01_2026-03-27_00_00_00.nc"],
+  "hours": 48,
+  "time_step_minutes": 15,
+  "release": {"start_hour": 0, "end_hour": 35, "every_hours": 2, "interval_minutes": 30, "particles": 40},
+  "sources": [{"name": "Works", "lat": 29.10, "lon": 48.10, "height_m": 30, "heat_mw": 2}],
+  "dispersion": {
+    "units": "g",
+    "pollutants": [{"name": "Benzene", "rate": 5000, "dry_deposition": "none", "half_life_days": 6}],
+    "grid": {"spacing_deg": 0.05, "span_lat_deg": 6, "span_lon_deg": 6, "layer_tops_m": [10, 100],
+             "averaging_hours": 24, "sample_start_hour": 0, "sample_stop_hour": 48},
+    "receptors": [{"name": "Receptor", "lat": 29.30, "lon": 48.00}],
+    "aq": {"window_hours": 24, "limit": 5, "percentile": 100}
+  }
+}
